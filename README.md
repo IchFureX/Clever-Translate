@@ -1,7 +1,6 @@
 # Clever-Translate
-A simple yet effective firefox extension that is meant to translate highlighted text without being a time consuming task
 
-- Installation -
+- Installation
 1. Download the source code for the extension itself
 2. Locate the URL "about:debugging" and go to "This Firefox"
 3. Click "Load Temporary Add-on"
