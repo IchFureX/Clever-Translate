@@ -1,4 +1,5 @@
 let translateButton = document.createElement("button");
+let selectedText = "";
 
 translateButton.textContent = "RU";
 translateButton.style.position = "fixed";
@@ -6,7 +7,7 @@ translateButton.style.display = "none";
 translateButton.style.background = "#9ad7f3";
 translateButton.style.color = "white";
 translateButton.style.border = "none";
-translateButton.style.borderRadius = "8px";
+translateButton.style.borderRadius = "12px";
 translateButton.style.padding = "7px 14px";
 translateButton.style.cursor = "pointer";
 translateButton.style.zIndex = "999999";
@@ -14,13 +15,11 @@ translateButton.style.fontWeight = "bold";
 
 document.body.appendChild(translateButton);
 
-let selectedWord = "";
-
 document.addEventListener("mouseup", function() {
     const selection = window.getSelection();
-    selectedWord = selection.toString().trim();
+    selectedText = selection.toString().trim();
 
-    if (selectedWord.length === 0) {
+    if (selectedText.length === 0) {
         translateButton.style.display = "none";
         return;
     }
@@ -37,6 +36,26 @@ translateButton.addEventListener("mousedown", function(event) {
     event.preventDefault();
 });
 
-translateButton.addEventListener("click", function() {
-    alert("Highlighted Text: " + selectedWord);
+translateButton.addEventListener("click", async function() {
+
+    if (selectedText.length === 0) {
+        return;
+    }
+
+    try {
+        const result = await browser.runtime.sendMessage({
+            type: "TRANSLATE_TEXT",
+            text: selectedText
+        });
+
+        if (!result.success) {
+            throw new Error(result.error);
+        }
+
+        alert("Translation:\n\n" + result.translation);
+
+    } catch (error) {
+        alert("Error: " + error.message);
+    }
+
 });
