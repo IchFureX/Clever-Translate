@@ -37,7 +37,6 @@ translateButton.addEventListener("mousedown", function(event) {
 });
 
 translateButton.addEventListener("click", async function() {
-
     if (selectedText.length === 0) {
         return;
     }
@@ -52,10 +51,9 @@ translateButton.addEventListener("click", async function() {
             throw new Error(result.error);
         }
 
-        alert("Translation:\n\n" + result.translation);
+        alert("Mode: EN | RU\n" + "Translation of the word " + selectedText + ": " + result.translation);
 
     } catch (error) {
         alert("Error: " + error.message);
     }
-
 });
