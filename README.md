@@ -1,6 +1,6 @@
 # Clever-Translate
 
-- Instruction
+- Instruction -
 Select any word or phrase and a small button will appear at the top right corner of the selected chunk - click on it and see the translation
 
 - Installation
