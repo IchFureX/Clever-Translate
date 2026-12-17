@@ -2,8 +2,15 @@
   "manifest_version": 3,
   "name": "Clever Translate",
   "version": "0.0.1",
-
   "description": "Adds a small button to translate the highlighted text",
+
+  "host_permissions": [
+        "https://api.mymemory.translated.net/*"
+    ],
+
+    "background": {
+        "scripts": ["background.js"]
+    },
 
   "action": {
     "default_popup": "popup.html",
