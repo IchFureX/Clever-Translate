@@ -1,0 +1,60 @@
+#clever-translate-menu {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 320px;
+    padding: 20px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    z-index: 1000000;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+#clever-translate-menu h2 {
+    margin: 0 0 18px;
+    color: #2563eb;
+    font-size: 20px;
+}
+
+#clever-translate-menu .mode {
+    padding: 12px;
+    background: #eff6ff;
+    border-radius: 9px;
+    margin-bottom: 16px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#clever-translate-menu .translation {
+    padding: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    min-height: 45px;
+    overflow-wrap: anywhere;
+}
+
+#clever-translate-menu .original {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+#clever-translate-menu .translated {
+    color: #2563eb;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+#clever-translate-menu .close {
+    float: right;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 20px;
+    cursor: pointer;
+}
